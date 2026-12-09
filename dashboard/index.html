@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="Dashboard analisis relevansi lowongan kerja bidang teknologi informasi.">
+  <title>TalentScope — Dashboard Lowongan TI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">T<span>.</span></span><span>Talent<span class="brand-light">Scope</span><small>JOB MARKET ANALYTICS</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Ringkasan</a>
+    <a class="nav-link" href="#explorer"><span class="nav-icon">⌕</span> Data Lowongan</a>
+    <a class="nav-link" href="#insights"><span class="nav-icon">◷</span> Hasil Audit</a>
+    <div class="sidebar-bottom"><div class="live-dot"></div><div><b>Dataset aktif</b><small>Remote OK · 202 data</small></div></div>
+  </aside>
+  <main class="main" id="top">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Dashboard</b></div><div class="top-right"><span class="data-pill"><i></i> DATA TERINTEGRASI</span><div class="avatar">K5</div></div></header>
+    <section class="page-heading" id="overview"><div><div class="eyebrow">INSIGHT OVERVIEW <span></span> DECEMBER 2026</div><h1>Dashboard Lowongan <em>Kerja TI</em></h1><p>Pantau, telusuri, dan evaluasi relevansi lowongan kerja dari dataset Remote OK.</p></div><button class="btn btn-outline" id="downloadAll">↓ <span>Ekspor data</span></button></section>
+    <div id="loadError" class="alert" hidden>Data dashboard tidak ditemukan. Pastikan folder <b>data.json</b> berada di folder yang sama dengan dashboard.</div>
+    <section class="stats-grid" aria-label="Statistik utama">
+      <article class="stat-card"><div class="stat-top"><span>Total lowongan</span><span class="stat-icon blue">▤</span></div><strong id="totalJobs">—</strong><div class="stat-foot"><span class="foot-dot blue-dot"></span> Seluruh data terkumpul</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Relevan bidang TI</span><span class="stat-icon orange">⌘</span></div><strong id="relevantJobs">—</strong><div class="stat-foot"><span class="foot-dot orange-dot"></span><span id="relevantPct">—</span> dari total lowongan</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Tidak relevan</span><span class="stat-icon red">⌁</span></div><strong id="notRelevantJobs">—</strong><div class="stat-foot"><span class="foot-dot red-dot"></span><span id="notRelevantPct">—</span> dari total lowongan</div></article>
+      <article class="stat-card"><div class="stat-top"><span>Sudah ditinjau manual</span><span class="stat-icon green">✓</span></div><strong id="reviewedJobs">—</strong><div class="stat-foot"><span class="foot-dot green-dot"></span><span id="reviewedPct">—</span> progres pemeriksaan</div></article>
+    </section>
+    <section class="charts-grid" id="insights">
+      <article class="panel chart-panel"><div class="panel-head"><div><div class="panel-kicker">CLASSIFICATION</div><h2>Komposisi relevansi</h2><p>Hasil akhir setelah keputusan manual diterapkan.</p></div><span class="mini-tag">HASIL AUDIT</span></div><div class="donut-layout"><div class="donut" id="donut"><div class="donut-center"><b id="donutTotal">—</b><span>LOWONGAN</span></div></div><div class="legend" id="legend"></div></div></article>
+      <article class="panel chart-panel"><div class="panel-head"><div><div class="panel-kicker">REVIEW PROGRESS</div><h2>Progres pemeriksaan</h2><p>Perbandingan data yang telah dan belum ditinjau.</p></div><span class="mini-tag orange-tag">MANUAL REVIEW</span></div><div class="progress-wrap"><div class="progress-number"><b id="progressPct">—</b><span>selesai ditinjau</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-legend"><span><i class="green-square"></i> Sudah ditinjau <b id="reviewedCount">—</b></span><span><i class="gray-square"></i> Belum ditinjau <b id="pendingCount">—</b></span></div><div class="review-note">Keputusan manual digunakan sebagai kategori akhir jika tersedia.</div></div></article>
+    </section>
+    <section class="panel explorer-panel" id="explorer">
+      <div class="panel-head explorer-head"><div><div class="panel-kicker">JOB DATABASE</div><h2>Jelajahi lowongan kerja</h2><p>Gunakan pencarian dan filter untuk menemukan data tertentu.</p></div><button class="btn btn-primary" id="downloadFiltered">↓ <span>Unduh hasil</span></button></div>
+      <div class="filters"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari posisi, perusahaan, atau lokasi..."></label><select id="categoryFilter" aria-label="Filter kategori"><option value="all">Semua kategori</option><option>Relevan TI</option><option>Tidak Relevan</option><option>Perlu Ditinjau</option></select><select id="reviewFilter" aria-label="Filter status review"><option value="all">Semua status review</option><option value="reviewed">Sudah ditinjau</option><option value="pending">Belum ditinjau</option></select><button class="btn btn-quiet" id="resetFilters">Reset</button></div>
+      <div class="table-meta"><span id="resultCount">Memuat data...</span><span>Urutan: terbaru dari dataset</span></div>
+      <div class="table-scroll"><table><thead><tr><th>POSISI & PERUSAHAAN</th><th>LOKASI</th><th>KATEGORI AKHIR</th><th>STATUS REVIEW</th><th></th></tr></thead><tbody id="jobTable"><tr><td colspan="5" class="empty">Memuat data lowongan...</td></tr></tbody></table></div>
+      <div class="table-footer"><span id="pageInfo"></span><div class="pagination"><button id="prevPage" aria-label="Halaman sebelumnya">←</button><button id="nextPage" aria-label="Halaman berikutnya">→</button></div></div>
+    </section>
+    <footer>© 2026 <b>TalentScope</b> · Project Kelompok 5 <span>Data sumber: Remote OK · Analisis relevansi bidang TI</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="detailModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="closeModal" aria-label="Tutup">×</button><div class="panel-kicker">JOB DETAIL</div><h2 id="modalTitle">Detail lowongan</h2><div id="modalBody"></div></section></div>
+<script src="app.js"></script>
+</body></html>
